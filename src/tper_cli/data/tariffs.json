@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "source": "https://www.tper.it/biglietti-abbonamenti/tariffe",
- "retrievedAt": "2026-10-22",
+ "retrievedAt": "2026-12-21",
  "currency": "EUR",
  "card": {
   "name": "Mi Muovo",
@@ -901,7 +901,7 @@
    "zones": 6,
    "rides": null,
    "validityMinutes": null,
-   "price": 67.0,
+   "price": 66.0,
    "id": "extraurban-bologna-monthly-under27-6z",
    "note": null,
    "order": 68
