@@ -80,12 +80,13 @@ def _register() -> None:
         data_cmd,
         doctor,
         fare,
+        mcp_cmd,
         news,
         rail,
         schema,
     )
 
-    for module in (bus, rail, fare, news, claim, data_cmd, config_cmd, doctor, schema):
+    for module in (bus, rail, fare, news, claim, data_cmd, config_cmd, doctor, mcp_cmd, schema):
         cli.add_command(module.group)
 
 

@@ -2,6 +2,8 @@
 
 A transport question is a good job for an agent: it can turn "how do I get to work and what does it cost?" into a few precise calls. `tper` gives it a safe, predictable interface.
 
+This page is about agents that run shell commands. For clients that use tools instead (Claude Desktop, Codex, Antigravity...), see [mcp.md](mcp.md).
+
 ## Contract
 
 | Feature | Detail |

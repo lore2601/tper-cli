@@ -100,6 +100,7 @@ The first command that needs the open data downloads it (about 3 MB) into the ca
 | `tper claim profile init\|show\|path\|delete` | Your complaint details, stored locally |
 | `tper claim file …` / `claim history` / `claim check` | Send a complaint, see what was sent, check the form |
 | `tper data status\|update\|clear` | The cached open data |
+| `tper mcp [--read-only]` | Run as an [MCP server](docs/mcp.md) |
 | `tper doctor [--offline]` | Check every service the CLI depends on |
 | `tper config show\|init` / `tper schema [COMMAND]` | Configuration, and every command as JSON |
 
@@ -156,6 +157,18 @@ Every argument is validated before it reaches a URL or a form, and the HTTP laye
 - Typical prompt: *"When is the next 11 at Lapidari, and is there any news about line 11?"* The agent runs `tper bus arrivals 4476 -l 11` and `tper news --line 11`.
 
 See [docs/agents.md](docs/agents.md) for permission rules and recipes.
+
+## MCP server
+
+The same commands are available as an [MCP](https://modelcontextprotocol.io/) server, for Claude Code, Claude Desktop, OpenAI Codex, Google Antigravity, Gemini CLI, Cursor and other clients:
+
+```bash
+pipx install --force "tper-cli[mcp]"
+claude mcp add --scope user tper -- tper mcp      # Claude Code
+codex mcp add tper -- tper mcp                    # OpenAI Codex
+```
+
+Writing tools keep the same policy and need `yes=true`; `tper mcp --read-only` leaves them out. **[docs/mcp.md](docs/mcp.md)** has the setup for every client, the list of tools and how it works.
 
 ## Configuration reference
 

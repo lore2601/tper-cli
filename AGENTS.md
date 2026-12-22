@@ -16,3 +16,4 @@
 - When a parser reads a page or feed, keep a trimmed real sample in `tests/fixtures/`.
 - Do not work around access controls: if a service answers 403 to a polite client, it stays out of scope (see `docs/data-sources.md`).
 - Keep `skills/tper/SKILL.md`, `README.md` and `docs/` in sync with the command surface. Prices change: `python tools/build_tariffs.py` regenerates `tariffs.json`.
+- MCP mode: `mcp_server.py` is the generic bridge (keep it identical, names aside, in the sibling CLIs) and `mcp_tools.py` the list of tools. A new command must be added to `TOOLS` or, with a reason, to `EXCLUDED`: a test fails otherwise. Never expose a parameter that reads or writes local files, and update the tables in `docs/mcp.md`. The `mcp` package stays an optional extra: import it only inside functions of `mcp_server.py`.
