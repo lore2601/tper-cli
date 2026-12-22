@@ -170,6 +170,8 @@ codex mcp add tper -- tper mcp                    # OpenAI Codex
 
 Writing tools keep the same policy and need `yes=true`; `tper mcp --read-only` leaves them out. **[docs/mcp.md](docs/mcp.md)** has the setup for every client, the list of tools and how it works.
 
+To use it from claude.ai, ChatGPT or another computer, `tper mcp --http` runs on a server of yours, with a token or Google/GitHub sign-in: see **[docs/mcp-remote.md](docs/mcp-remote.md)**.
+
 ## Configuration reference
 
 | Variable | Purpose |
