@@ -5,7 +5,7 @@ Every command must appear in ``TOOLS`` or, with the reason, in ``EXCLUDED`` (a t
 
 from __future__ import annotations
 
-from tper_cli.mcp_server import Tool
+from tper_cli.mcp_server import Remote, Tool
 
 READ_ONLY_ENV = "TPER_READ_ONLY"
 SERIAL_READS = False
@@ -62,6 +62,14 @@ TOOLS = (
     Tool("claim history"),
     Tool("claim check"),
     Tool("doctor"),
+)
+
+# Complaints are sent with the personal data stored on the computer.
+REMOTE = Remote(
+    prefixes=("TPER_",),
+    keep=("TPER_READ_ONLY", "TPER_BASIN", "TPER_FARE_PROFILE"),
+    private_dirs=("TPER_CONFIG_DIR", "TPER_STATE_DIR"),
+    local_only=("claim file", "claim history", "claim check"),
 )
 
 EXCLUDED = {
